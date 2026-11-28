@@ -1101,7 +1101,7 @@
       "original_size": 16,
       "original_sha256": "486f0d0485670e933a6986389c215972ab15ae46a265bfa627f24f6f43ee3ab1",
       "native_symbol": "_thread_tid",
-      "evidence": "Returns thread->thread_id when the thread is non-null, otherwise zero: bti c; cbz x0,+8; ldr x0,[x0,#0x4f0]; ret. Source osfmk/kern/thread.c thread_tid. This kext-exported KPI has no in-kernel caller, and the original thread_id offset differs from the native DEVELOPMENT layout, so the shape matcher cannot pair it. The exact 16-byte function matches kernelcache 24A446 at file offset 0x3d90128; M1 reported its unresolved AppleM2ScalerCSCDriver import at this address."
+      "evidence": "Returns thread->thread_id when the thread is non-null, otherwise zero: bti c; cbz x0,+8; ldr x0,[x0,#0x4f0]; ret. Source osfmk/kern/thread.c:3057 thread_tid(). The original thread_id offset is 0x4f0 while the native DEVELOPMENT layout is 0x5e8. This kext-exported KPI has no in-kernel caller, so shape matching cannot pair it. The exact 16-byte function matches kernelcache 24A446 at file offset 0x3d90128. AppleM2ScalerCSCDriver, apfs, IOAVFamily, IOHDCPFamily and sandbox import it through their auth-GOT stubs; M1 reported the AppleM2ScalerCSCDriver import at this address."
     }
   ],
   "data": [
