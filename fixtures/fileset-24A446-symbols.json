@@ -68,6 +68,13 @@
       "evidence": "Loads vnode.v_mount at +0xd8 and authenticates with address diversity 0xd6ef; returns zero for null. Native has the same field and discriminator, adding an explicit authentication failure trap. Ported from 0xfffffe000a9e9ad4: identical masked instruction shape and strings."
     },
     {
+      "original": "0xfffffe000b4424c4",
+      "original_size": 16,
+      "original_sha256": "b113410a1cd6adc823c24b2b23af585cd9c7ccbcec8e9219693fa20f7c417cc8",
+      "native_symbol": "_IOLockAlloc",
+      "evidence": "Loads the same IOLockGroup global as the adjacent IOLockFree, then tail-calls the typed mutex allocator with that group. Source IOLocks.cpp IOLockAlloc allocates and initializes a mutex for IOLockGroup with LCK_ATTR_NULL."
+    },
+    {
       "original": "0xfffffe000b4424d4",
       "original_size": 60,
       "original_sha256": "d8aee6d689cbb631126faeb4e894c36c62a35566c2c240900c29ddb88b555c87",
