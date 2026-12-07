@@ -1296,6 +1296,16 @@
   ],
   "sites": [
     {
+      "site": "0xfffffe0007f873f0",
+      "native_symbol": "_PE_arm_debug_panic_hook",
+      "evidence": "AppleARMWatchdogTimer reads this pointer slot for -panic_notify, then installs a PACIA callback with discriminator 0x2abe by OSCompareAndSwapPtr. Its callback chains to the previous pointer with the same discriminator. AppleProcessorTrace uses the same original target (0xfffffe00070446a8) for prepareForPanicTrace. The source hwtrace.c exports PE_arm_debug_panic_hook, called by PE_panic_hook and initialized to PE_arm_panic_hook in DEVELOPMENT. Its native chained fixup uses key IA, discriminator 0x2abe and no address diversity. The old RELEASE slot is zero in __TEXT; the Muyu DEVELOPMENT slot is writable."
+    },
+    {
+      "site": "0xfffffe00083586a8",
+      "native_symbol": "_kext_assertions_enable",
+      "evidence": "IOHIDFamily loads a 32-bit flag from original __common 0xfffffe000b8b3ce8 before entering its assertion helpers. The helper at 0xfffffe000a209d80 traps with 0xbffc using the __assert descriptor at 0xfffffe0008357530, IOHIDLibUserClient.cpp:2272, fWL->inGate(). ExclaveKextClient uses the same original target to gate its own __assert traps. This is the int kext_assertions_enable declared in assert.h for APPLE_KEXT_ASSERTIONS and defined in debug.c."
+    },
+    {
       "site": "0xfffffe0008136458",
       "native_symbol": "_unixnu_kernel_stack_shift",
       "evidence": "AppleMobileFileIntegrity's GOT slot for PAGE_SHIFT_CONST. Its only reader is the CoreEntitlements DER iterator's stack check (sp & ((1 << *slot) - 1) < 0x80 returns error 2), which assumes the stack base is aligned to 1 << shift, as on 16 KiB-page Apple kernels where the two lower guard pages are 32 KiB. On the native 4 KiB kernel the stack starts 8 KiB into a 32 KiB-aligned allocation, so the page shift (and 14) give false out-of-stack errors at fixed call depths (OSEntitlements copyDictionary failed with 14 on the exec path). Bound to unixnu_kernel_stack_shift, the allocation alignment shift (15), for which sp & mask stays at least 8 KiB inside any stack. The other ~70 components keep PAGE_SHIFT_CONST for page arithmetic."
